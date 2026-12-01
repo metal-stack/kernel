@@ -12,7 +12,7 @@ on:
       - master
 
 env:
-  kernel: "6.18.64"
+  kernel: "6.18.66"
   GCS_BUCKET: images.metal-pod.io
 
 jobs:
