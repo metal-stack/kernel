@@ -1,12 +1,12 @@
 .ONESHELL:
-KERNEL_VERSION := $(or ${KERNEL_VERSION},6.18.66)
+KERNEL_VERSION := $(or ${KERNEL_VERSION},7.3.8)
 
 .PHONY: all
 all: build
 	
 .PHONY: build
 build:
-	docker build --build-arg KERNEL_MAJOR="v6.x" \
+	docker build --build-arg KERNEL_MAJOR="v7.x" \
                  --build-arg KERNEL_VERSION=${KERNEL_VERSION} \
                  --build-arg KERNEL_SERIES="mainline" \
                  --tag metal-stack/kernel .
