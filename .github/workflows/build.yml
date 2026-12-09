@@ -12,7 +12,7 @@ on:
       - master
 
 env:
-  kernel: "6.18.66"
+  kernel: "7.3.8"
   GCS_BUCKET: images.metal-pod.io
 
 jobs:
@@ -37,7 +37,7 @@ jobs:
 
       - name: Build
         run: |
-          docker build --build-arg KERNEL_MAJOR="v6.x" \
+          docker build --build-arg KERNEL_MAJOR="v7.x" \
                       --build-arg KERNEL_VERSION=${{ env.kernel }} \
                       --build-arg KERNEL_SERIES="mainline" \
                       --tag metal-stack/kernel .
@@ -72,7 +72,7 @@ jobs:
         if: ${{ github.event_name == 'release' }}
 
   release-drafter:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     steps:
       - uses: release-drafter/release-drafter@v7
